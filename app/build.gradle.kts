@@ -98,7 +98,7 @@ android {
             if (signingEnv("DEV_KEYSTORE_FILE") != null) signingConfig = signingConfigs.getByName("dev")
             buildConfigField("String", "ENVIRONMENT", "\"dev\"")
             // Testers' feedback: the public issue form of heygenda-www (owner decision 2026-11-26).
-            buildConfigField("String", "FEEDBACK_URL", "\"https://github.com/alondrauno/heygenda-www/issues/new/choose\"")
+            buildConfigField("String", "FEEDBACK_URL", "\"https://github.com/heygenda/heygenda-www/issues/new/choose\"")
             // DEV moved to heygenda.dev (AL1-SPEC-0017, D-021); the alondra1.dev API names still answer installed builds.
             buildConfigField("String", "API_ORIGIN", "\"https://api.heygenda.dev\"")
             buildConfigField("String", "WEBSITE_ORIGIN", "\"https://heygenda.dev\"")
