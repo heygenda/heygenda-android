@@ -11,7 +11,7 @@ if env == "prod":
     forbidden = ["https://api.todelora.dev", "https://config.todelora.dev", "https://config2.todelora.dev",
                  "https://api.heygenda.dev", "https://config.heygenda.dev", "https://config2.heygenda.dev",
                  "https://api.alondra1.dev", "https://config.alondra1.dev", "https://config2.alondra1.dev", "http://10.0.2.2"]
-    required = "https://api.heygenda.com"
+    required = "https://api.todelora.com"
 else:
     # The published Dev app uses Dev discovery, never a laptop's development server.
     forbidden = ["https://api.todelora.com", "https://config.todelora.com", "https://config2.todelora.com",
