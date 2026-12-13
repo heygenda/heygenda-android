@@ -33,7 +33,7 @@ import java.time.Duration
  * picture). The data is the shared synthetic dataset of heygenda-www config/screenshot-dataset.json, version 1.
  * Written to `app/build/outputs/marketing/` (uploaded by CI); heygenda-www records them in config/screenshots.json.
  *
- * Marketing shows the product as customers get it: the prod flavor ("Hey Genda", no DEV badge). In the dev flavor the
+ * Marketing shows the product as customers get it: the prod flavor ("Todelora", no DEV badge). In the dev flavor the
  * captures are skipped, so a Dev build can never produce a website picture:
  * `./gradlew testProdDebugUnitTest --tests com.alondra1.app.ui.MarketingCaptureTest --rerun`.
  */

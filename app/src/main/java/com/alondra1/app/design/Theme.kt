@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.sp
 import com.alondra1.app.data.settings.ThemeMode
 
 /**
- * Brand tokens: the Hey Genda design system 1.0.0 (heygenda-strategy design-system/tokens/colors.json; decision D-015,
+ * Brand tokens: the Todelora design system 1.0.0 (heygenda-strategy design-system/tokens/colors.json; decision D-015,
  * the Windows light and dark palette). Text pairs meet WCAG AA in both themes.
  */
 object Brand {

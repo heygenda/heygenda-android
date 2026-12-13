@@ -1,4 +1,4 @@
-# Hey Genda cloud on Android (optional)
+# Todelora cloud on Android (optional)
 
 The app works fully without an account. **Settings → Account & Cloud** is shown only when the build has an API address.
 

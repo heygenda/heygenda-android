@@ -46,7 +46,7 @@ import java.time.Duration
  * `./gradlew testProdDebugUnitTest --tests "com.alondra1.app.ui.Store*" --rerun`.
  *
  * Not captured, because the Android app does not have them without a cloud account: Shared lists and Plan for me need
- * a signed-in Hey Genda account; Mail and Notes are not Android modules.
+ * a signed-in Todelora account; Mail and Notes are not Android modules.
  */
 @RunWith(AndroidJUnit4::class)
 @Config(application = TestApp::class, qualifiers = "w360dp-h640dp-xxhdpi")

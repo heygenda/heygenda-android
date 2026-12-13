@@ -30,7 +30,7 @@ fun WelcomeScreen(onStart: (withExamples: Boolean) -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        BrandBird(120.dp, contentDescription = "Hey Genda logo: a singing bird")
+        BrandBird(120.dp, contentDescription = "Todelora logo: a singing bird")
         Spacer(Modifier.height(24.dp))
         Text("Your personal to-do companion", style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
         Spacer(Modifier.height(12.dp))

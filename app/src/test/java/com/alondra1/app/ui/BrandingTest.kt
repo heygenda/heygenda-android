@@ -25,8 +25,8 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
 /**
- * Branding in the app (D-029, AL1-SPEC-0026 BRAND-07, 09, 20): compact headers show the two-tone text wordmark and no
- * bird, in the platform's title size inside the 48 dp header row; "Hey" uses the primary text token and "Genda" the
+ * Branding in the app (D-029, D-040, AL1-SPEC-0026 BRAND-07, 09, 20): compact headers show the two-tone text wordmark and no
+ * bird, in the platform's title size inside the 48 dp header row; "Tode" uses the primary text token and "lora" the
  * accent-text (link) token of each theme. The approved bird stays on the welcome screen.
  */
 @OptIn(ExperimentalTestApi::class)
@@ -41,7 +41,7 @@ class BrandingTest {
         rule.setContent { HeyGendaRoot(TestSupport.container()) }
         rule.waitUntilAtLeastOneExists(hasTestTag("startEmpty"), 5_000)
         val bird = rule.onNodeWithTag("brandBird").fetchSemanticsNode()
-        assertEquals(listOf("Hey Genda logo: a singing bird"), bird.config.getOrNull(SemanticsProperties.ContentDescription))
+        assertEquals(listOf("Todelora logo: a singing bird"), bird.config.getOrNull(SemanticsProperties.ContentDescription))
     }
 
     @Test fun compactHeadersShowTheTwoToneWordmarkAndNoBird() {
@@ -63,13 +63,13 @@ class BrandingTest {
                 assertEquals("$tab: no bird in the header", 0, count("brandBird"))
                 val node = rule.onNodeWithTag("wordmark").fetchSemanticsNode()
                 val text = node.config.getOrNull(SemanticsProperties.Text)!!.single()
-                assertEquals("Hey Genda", text.text)
+                assertEquals("Todelora", text.text)
                 fun colorOf(word: String): Color {
                     val start = text.text.indexOf(word)
                     return text.spanStyles.single { it.start <= start && it.end >= start + word.length }.item.color
                 }
-                assertEquals("$tab $mode: Hey", hey, colorOf("Hey"))
-                assertEquals("$tab $mode: Genda", genda, colorOf("Genda"))
+                assertEquals("$tab $mode: Tode", hey, colorOf("Tode"))
+                assertEquals("$tab $mode: lora", genda, colorOf("lora"))
                 // The header row keeps its 48 dp height: the wordmark fits inside it.
                 val height = node.boundsInRoot.height / rule.density.density
                 assertTrue("$tab: wordmark is $height dp tall", height <= 48f)
