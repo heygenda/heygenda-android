@@ -66,21 +66,21 @@ android {
             dimension = "environment"
             resValue("string", "app_name", "Todelora")
             // Shared-list invitation links (§3.3): the Web app's host (App Links) and the app's own scheme.
-            manifestPlaceholders["webHost"] = "app.heygenda.com"
-            manifestPlaceholders["legacyWebHost"] = "app.heygenda.com" // no former name in prod
+            manifestPlaceholders["webHost"] = "app.todelora.com"
+            manifestPlaceholders["legacyWebHost"] = "app.todelora.com" // no former name in prod (heygenda.com destroyed, D-038)
             manifestPlaceholders["linkScheme"] = "heygenda"
-            buildConfigField("String", "WEB_HOST", "\"app.heygenda.com\"")
-            buildConfigField("String", "LEGACY_WEB_HOST", "\"app.heygenda.com\"")
+            buildConfigField("String", "WEB_HOST", "\"app.todelora.com\"")
+            buildConfigField("String", "LEGACY_WEB_HOST", "\"app.todelora.com\"")
             buildConfigField("String", "LINK_SCHEME", "\"heygenda\"")
             buildConfigField("String", "ENVIRONMENT", "\"prod\"")
             // No public support channel yet in prod: Settings shows no feedback link.
             buildConfigField("String", "FEEDBACK_URL", "\"\"")
-            buildConfigField("String", "API_ORIGIN", "\"https://api.heygenda.com\"")
-            buildConfigField("String", "WEBSITE_ORIGIN", "\"https://heygenda.com\"")
-            buildConfigField("String", "DISCOVERY_PRIMARY", "\"https://config.heygenda.com/manifest.json\"")
-            buildConfigField("String", "DISCOVERY_MIRROR", "\"https://config2.heygenda.com/manifest.json\"")
-            // Public keys of the prod discovery signer (heygenda-infra discovery/trust/prod.json); empty until created.
-            buildConfigField("String", "DISCOVERY_TRUST", "\"{\\\"keys\\\": []}\"")
+            buildConfigField("String", "API_ORIGIN", "\"https://api.todelora.com\"")
+            buildConfigField("String", "WEBSITE_ORIGIN", "\"https://todelora.com\"")
+            buildConfigField("String", "DISCOVERY_PRIMARY", "\"https://config.todelora.com/manifest.json\"")
+            buildConfigField("String", "DISCOVERY_MIRROR", "\"https://config2.todelora.com/manifest.json\"")
+            // Public keys of the prod discovery signer (todelora/infra discovery/trust/prod.json, D-041).
+            buildConfigField("String", "DISCOVERY_TRUST", "\"{\\\"keys\\\":[{\\\"key_id\\\":\\\"prod-2026-1\\\",\\\"environment\\\":\\\"prod\\\",\\\"public_key\\\":\\\"qkswcVQ7qIKddpFhr/IMJ4kDwev5ZxByITr0Gh7UbSE=\\\"}]}\"")
         }
         create("dev") {
             dimension = "environment"

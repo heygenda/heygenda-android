@@ -71,6 +71,19 @@ class DiscoveryTest {
         }
     }
 
+    @Test fun buildCarriesItsEnvironmentsSigner() {
+        // PROD on todelora.com with the prod-2026-1 signer (D-041); DEV keeps dev-2026-1.
+        val keys = BuildEnvironment.trustedKeys()
+        assertEquals(1, keys.size)
+        if (BuildEnvironment.name == "prod") {
+            assertEquals("prod-2026-1", keys.single().keyId)
+            assertEquals("https://api.todelora.com", com.alondra1.app.BuildConfig.API_ORIGIN)
+        } else {
+            assertEquals("dev-2026-1", keys.single().keyId)
+        }
+        assertEquals(BuildEnvironment.name, keys.single().environment)
+    }
+
     @Test fun environmentsNeverMix() {
         assertTrue(DiscoveryManifest.hostAllowed("prod", "eu1-api.heygenda.com"))
         assertFalse(DiscoveryManifest.hostAllowed("prod", "eu1.api.heygenda.com"))
