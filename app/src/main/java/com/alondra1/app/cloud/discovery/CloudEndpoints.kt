@@ -38,8 +38,8 @@ object BuildEnvironment {
         val host = uri.host?.lowercase() ?: return false
         if (host == "127.0.0.1" || host == "localhost" || host == "10.0.2.2") return true
         if (uri.scheme != "https") return false
-        val devHost = listOf("heygenda.dev", "alondra1.dev").any { host == it || host.endsWith(".$it") }
-        val prodHost = !devHost && listOf("heygenda.com", "alondra1.com").any { host == it || host.endsWith(".$it") }
+        val devHost = listOf("todelora.dev", "heygenda.dev", "alondra1.dev").any { host == it || host.endsWith(".$it") }
+        val prodHost = !devHost && listOf("todelora.com", "heygenda.com", "alondra1.com").any { host == it || host.endsWith(".$it") }
         return if (environment == "dev") !prodHost else !devHost
     }
 }

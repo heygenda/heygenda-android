@@ -100,7 +100,7 @@
     },
     {
       "path": "app/src/*/java/com/alondra1/app/cloud/*",
-      "match": "alondra1\\.com|\\(\\?:heygenda\\|alondra1\\)",
+      "match": "alondra1\\.com|\\(\\?:(todelora\\|)?heygenda\\|alondra1\\)",
       "reason": "environment guard: the old zones stay recognised so a Dev build never talks to the old prod zone and accepts the old Dev zone",
       "compatibility": "Dev zone alondra1.dev until the cutover; alondra1.com was the planned prod zone",
       "removal": "Dev cutover to heygenda.dev"

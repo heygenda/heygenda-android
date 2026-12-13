@@ -82,6 +82,14 @@ class DiscoveryTest {
         assertFalse(BuildEnvironment.allowsAddress("http://api.heygenda.com", "prod"))
         // The Dev zone moves to heygenda.dev (AL1-SPEC-0017) while alondra1.dev keeps serving; both are Dev.
         assertTrue(DiscoveryManifest.hostAllowed("dev", "api.heygenda.dev"))
+        // Todelora (AL1-SPEC-0028 R04): DEV on todelora.dev, prod names on todelora.com.
+        assertTrue(DiscoveryManifest.hostAllowed("dev", "api.todelora.dev"))
+        assertTrue(DiscoveryManifest.hostAllowed("dev", "eu1-api.todelora.dev"))
+        assertFalse(DiscoveryManifest.hostAllowed("prod", "api.todelora.dev"))
+        assertTrue(DiscoveryManifest.hostAllowed("prod", "api.todelora.com"))
+        assertFalse(DiscoveryManifest.hostAllowed("dev", "api.todelora.com"))
+        assertFalse(BuildEnvironment.allowsAddress("https://api.todelora.dev", "prod"))
+        assertFalse(BuildEnvironment.allowsAddress("https://api.todelora.com", "dev"))
         assertTrue(DiscoveryManifest.hostAllowed("dev", "eu1-api.alondra1.dev"))
         assertFalse(DiscoveryManifest.hostAllowed("prod", "api.heygenda.dev"))
         assertFalse(BuildEnvironment.allowsAddress("https://api.heygenda.dev", "prod"))
