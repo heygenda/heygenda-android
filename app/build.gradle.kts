@@ -87,23 +87,23 @@ android {
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
             resValue("string", "app_name", "Hey Genda Dev")
-            manifestPlaceholders["webHost"] = "app.heygenda.dev"
+            manifestPlaceholders["webHost"] = "app.todelora.dev"
             // The former Dev name keeps its App Links file (heygenda-infra role origin_tls), so invitations sent before
-            // the move to heygenda.dev still open the app.
+            // the moves to heygenda.dev and todelora.dev still open the app.
             manifestPlaceholders["legacyWebHost"] = "app.alondra1.dev"
             manifestPlaceholders["linkScheme"] = "alondra1-dev"
-            buildConfigField("String", "WEB_HOST", "\"app.heygenda.dev\"")
+            buildConfigField("String", "WEB_HOST", "\"app.todelora.dev\"")
             buildConfigField("String", "LEGACY_WEB_HOST", "\"app.alondra1.dev\"")
             buildConfigField("String", "LINK_SCHEME", "\"alondra1-dev\"")
             if (signingEnv("DEV_KEYSTORE_FILE") != null) signingConfig = signingConfigs.getByName("dev")
             buildConfigField("String", "ENVIRONMENT", "\"dev\"")
             // Testers' feedback: the public issue form of heygenda-www (owner decision 2026-11-26).
-            buildConfigField("String", "FEEDBACK_URL", "\"https://github.com/heygenda/heygenda-www/issues/new/choose\"")
-            // DEV moved to heygenda.dev (AL1-SPEC-0017, D-021); the alondra1.dev API names still answer installed builds.
-            buildConfigField("String", "API_ORIGIN", "\"https://api.heygenda.dev\"")
-            buildConfigField("String", "WEBSITE_ORIGIN", "\"https://heygenda.dev\"")
-            buildConfigField("String", "DISCOVERY_PRIMARY", "\"https://config.heygenda.dev/manifest.json\"")
-            buildConfigField("String", "DISCOVERY_MIRROR", "\"https://config2.heygenda.dev/manifest.json\"")
+            buildConfigField("String", "FEEDBACK_URL", "\"https://github.com/todelora/www/issues/new/choose\"")
+            // DEV moved to todelora.dev (AL1-SPEC-0028 R04; heygenda.dev deleted); the alondra1.dev API names still answer installed builds.
+            buildConfigField("String", "API_ORIGIN", "\"https://api.todelora.dev\"")
+            buildConfigField("String", "WEBSITE_ORIGIN", "\"https://todelora.dev\"")
+            buildConfigField("String", "DISCOVERY_PRIMARY", "\"https://config.todelora.dev/manifest.json\"")
+            buildConfigField("String", "DISCOVERY_MIRROR", "\"https://config2.todelora.dev/manifest.json\"")
             // Public keys of the dev discovery signer (heygenda-infra discovery/trust/dev.json).
             buildConfigField("String", "DISCOVERY_TRUST", "\"{\\\"keys\\\":[{\\\"key_id\\\":\\\"dev-2026-1\\\",\\\"environment\\\":\\\"dev\\\",\\\"public_key\\\":\\\"9866fABqc4F5q2wLZ2WgMZ0KF5AUZwXepQo5KYqGCSw=\\\"}]}\"")
         }
