@@ -29,3 +29,4 @@ Thumbs.db
 
 .ui-quality/
 __pycache__/
+.kotlin/
