@@ -280,7 +280,7 @@ class AppFlowsTest {
         waitForText("Copied. Paste them into your feedback.")
         val copied = (RuntimeEnvironment.getApplication().getSystemService(android.content.ClipboardManager::class.java))
             .primaryClip!!.getItemAt(0).text.toString()
-        assertTrue(copied, copied.startsWith("Hey Genda for Android ") && copied.contains("Changes waiting to sync: "))
+        assertTrue(copied, copied.startsWith("Todelora for Android ") && copied.contains("Changes waiting to sync: "))
         assertTrue("no email address in diagnostics", !copied.contains("@"))
         val dev = com.alondra1.app.BuildConfig.ENVIRONMENT == "dev"
         assertEquals(dev, rule.onAllNodes(hasTestTag("sendFeedback")).fetchSemanticsNodes().isNotEmpty())

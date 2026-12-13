@@ -76,18 +76,17 @@ import androidx.compose.ui.unit.dp
 import com.alondra1.app.R
 
 /**
- * The two-tone text wordmark of compact chrome (D-029, AL1-SPEC-0026 BRAND-07): "Hey" in the primary text color,
- * "Genda" in the accent-text (link) role of the current theme, which is colorScheme.primary in both themes
+ * The two-tone text wordmark of compact chrome (D-029, D-040, AL1-SPEC-0026 BRAND-07): "Tode" in the primary text color,
+ * "lora" in the accent-text (link) role of the current theme, which is colorScheme.primary in both themes
  * (#55569E light, #BEBFF2 dark). Live text, semi-bold, title size; no bird, container or shadow, so the 48 dp header
- * row keeps its height. Spoken as "Hey Genda".
+ * row keeps its height. Spoken as "Todelora".
  */
 @Composable
 fun Wordmark(modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
     val text = buildAnnotatedString {
-        withStyle(SpanStyle(color = colors.onSurface)) { append("Hey") }
-        append(" ")
-        withStyle(SpanStyle(color = colors.primary)) { append("Genda") }
+        withStyle(SpanStyle(color = colors.onSurface)) { append("Tode") }
+        withStyle(SpanStyle(color = colors.primary)) { append("lora") }
     }
     Text(
         text,

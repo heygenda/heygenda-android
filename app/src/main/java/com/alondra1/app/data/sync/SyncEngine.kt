@@ -228,7 +228,7 @@ class SyncEngine(
                 session.setSync(session.state.value.tenantId, false)
                 set(SyncState.ERROR_PERMANENT, "You no longer have access to this space. Sync stopped; your local data is kept.")
             }
-            e.status >= 500 || e.status == 429 || e.status == 408 -> set(SyncState.ERROR_RETRYABLE, "The cloud is busy. Hey Genda will retry.")
+            e.status >= 500 || e.status == 429 || e.status == 408 -> set(SyncState.ERROR_RETRYABLE, "The cloud is busy. Todelora will retry.")
             else -> set(SyncState.ERROR_PERMANENT, e.message)
         }
         return _status.value

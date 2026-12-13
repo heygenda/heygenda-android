@@ -1,6 +1,6 @@
 # Client requirements
 
-Requirements for Hey Genda for Android, collected from the [backend specification](https://github.com/todelora/backend/blob/main/docs/BACKEND_SPEC.md) and its decisions. The specification and the contract in heygenda-backend are the source of truth; update this page when they change.
+Requirements for Todelora for Android, collected from the [backend specification](https://github.com/todelora/backend/blob/main/docs/BACKEND_SPEC.md) and its decisions. The specification and the contract in heygenda-backend are the source of truth; update this page when they change.
 
 ## Status
 

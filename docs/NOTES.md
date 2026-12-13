@@ -18,7 +18,7 @@ Rich-text notes, compatible with the Windows app.
 - **Pictures.**
   - Accepted: PNG, JPEG, GIF and WebP, checked from their bytes; up to 20 MB each and 100 MB per note.
   - Each picture is stored once by its SHA-256, the same id the Windows app and the server use.
-  - Sources: the system photo picker, paste, or Android's share sheet. Sharing text or pictures to Hey Genda creates a note.
+  - Sources: the system photo picker, paste, or Android's share sheet. Sharing text or pictures to Todelora creates a note.
 - **Saving.** The editor reports changes about 0.45 s after typing stops. Leaving the note, the back button and the app going to the background save immediately.
 - **Trash.** Notes in Trash are deleted for good after 30 days, checked at start. Deleting a note or emptying Trash asks first.
 - **Sync.**

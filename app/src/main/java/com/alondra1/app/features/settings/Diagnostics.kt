@@ -21,7 +21,7 @@ object Diagnostics {
     )
 
     fun text(f: Facts): String = listOf(
-        "Hey Genda for Android ${f.version} (${f.environment})",
+        "Todelora for Android ${f.version} (${f.environment})",
         "Android: ${f.android}",
         "Signed in: ${if (f.signedIn) "yes" else "no"}",
         "Cloud Sync: ${if (f.syncEnabled) "on" else "off"}, state ${f.syncState}" + (f.lastSynced?.let { ", last synced $it" } ?: ""),

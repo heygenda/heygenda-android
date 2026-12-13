@@ -135,7 +135,7 @@ fun SettingsScreen(onBack: () -> Unit, accountSection: @Composable () -> Unit, o
                 HorizontalDivider()
                 ListItem(
                     headlineContent = { Text("Hide reminder text on the lock screen") },
-                    supportingContent = { Text("The lock screen shows only \"Hey Genda reminder\".") },
+                    supportingContent = { Text("The lock screen shows only \"Todelora reminder\".") },
                     trailingContent = { AppSwitch(checked = settings.privateNotifications, onCheckedChange = null) },
                     modifier = Modifier.toggleable(settings.privateNotifications, role = Role.Switch) { v ->
                         scope.launch { container.settings.setPrivateNotifications(v) }
@@ -180,7 +180,7 @@ fun SettingsScreen(onBack: () -> Unit, accountSection: @Composable () -> Unit, o
 
             Section("About") {
                 ListItem(
-                    headlineContent = { Text("Hey Genda for Android") },
+                    headlineContent = { Text("Todelora for Android") },
                     supportingContent = { Text("Version ${BuildConfig.VERSION_NAME} · ${Diagnostics.environmentLabel()}") },
                     modifier = Modifier.testTag("aboutVersion"),
                 )

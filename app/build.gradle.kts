@@ -64,7 +64,7 @@ android {
     productFlavors {
         create("prod") {
             dimension = "environment"
-            resValue("string", "app_name", "Hey Genda")
+            resValue("string", "app_name", "Todelora")
             // Shared-list invitation links (§3.3): the Web app's host (App Links) and the app's own scheme.
             manifestPlaceholders["webHost"] = "app.heygenda.com"
             manifestPlaceholders["legacyWebHost"] = "app.heygenda.com" // no former name in prod
@@ -86,7 +86,7 @@ android {
             dimension = "environment"
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
-            resValue("string", "app_name", "Hey Genda Dev")
+            resValue("string", "app_name", "Todelora Dev")
             manifestPlaceholders["webHost"] = "app.todelora.dev"
             // The former Dev name keeps its App Links file (heygenda-infra role origin_tls), so invitations sent before
             // the moves to heygenda.dev and todelora.dev still open the app.

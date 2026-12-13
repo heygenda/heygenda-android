@@ -1,4 +1,4 @@
-# Feature map: Hey Genda for Android
+# Feature map: Todelora for Android
 
 A complete, structured list of what the Android app does: high-level **capabilities**, the **features** inside each, and every **atomic feature** (one behavior you can test). Each feature names the code that implements it, the tests that cover it and the document that explains it. Use it to plan and add a feature **without scanning the code**: find the closest existing feature, follow its pointers, and use the [recipes](#recipes-adding-a-feature) at the end.
 
@@ -20,7 +20,7 @@ A complete, structured list of what the Android app does: high-level **capabilit
 | 4 | [Calendar](#4-calendar-cal) | Month and agenda views, events, task dates, meeting notes | `features/calendar`, `data/repository/CalendarRepository.kt`, `domain/EventRules.kt` |
 | 4b | [Tags](#4b-tags-tag) | One tag across tasks, notes and events; picker, filters, Settings → Tags, sync | `features/tags`, `data/repository/TagRepository.kt`, `domain/TagRules.kt` |
 | 5 | [Reminders and notifications](#5-reminders-and-notifications-rem) | Channels, scheduling, permission, privacy | `data/notifications` |
-| 6 | [Hey Genda account and cloud](#6-heygenda-account-and-cloud-cloud) | Sign-in, plan, devices | `auth/` |
+| 6 | [Todelora account and cloud](#6-heygenda-account-and-cloud-cloud) | Sign-in, plan, devices | `auth/` |
 | 7 | [Cloud Sync](#7-cloud-sync-sync) | Enable and merge, outbox, push and pull, conflicts, pictures, worker | `data/sync/` |
 | 8 | [Settings, appearance and data](#8-settings-appearance-and-data-set) | Settings, theme, local data deletion, backup rules | `features/settings`, `data/settings`, `design/Theme.kt` |
 | 9 | [Build and quality](#9-build-and-quality-ops) | Builds, signing, free vs. cloud builds, CI, schema check | `app/build.gradle.kts`, `.github/workflows` |
@@ -188,9 +188,9 @@ Code: `data/notifications/` (`Notifications.kt`, `WorkManagerReminderScheduler.k
 | REM-SCH-02 | Approximate delivery (WorkManager); survives reboots; re-planned on time zone or clock change | Done | No exact alarms. |
 | REM-SCH-03 | All-day event reminders count from 09:00 on the start day | Done | |
 | REM-PERM-01 | `POST_NOTIFICATIONS` asked only when a reminder is turned on; denial explained | Done | |
-| REM-PRIV-01 | Lock-screen privacy (only "Hey Genda reminder") on by default | Done | Settings toggle. |
+| REM-PRIV-01 | Lock-screen privacy (only "Todelora reminder") on by default | Done | Settings toggle. |
 
-## 6. Hey Genda account and cloud (`CLOUD`)
+## 6. Todelora account and cloud (`CLOUD`)
 
 Code: `auth/` (`ApiClient`, `SessionStore`, `AccountRepository`, `CloudAccountSection`, `AccountSection`). Tests: `SyncEngineTest`, `WireMapperTest`. Docs: [CLOUD.md](CLOUD.md).
 
@@ -200,12 +200,12 @@ Code: `auth/` (`ApiClient`, `SessionStore`, `AccountRepository`, `CloudAccountSe
 | CLOUD-AUTH-02 | Tokens in EncryptedSharedPreferences | Done | |
 | CLOUD-PLAN-01 | Plan and entitlements from the server | Done | |
 | CLOUD-CFG-01 | Release: signed discovery of the flavor's environment; debug: local dev server `http://10.0.2.2:8080` (`-PapiBaseUrl` overrides) | Done | A fixed address must be loopback/emulator host or a host of the build's environment. |
-| CLOUD-ENV-01 | Product flavors `prod` and `dev`: application id `com.alondra1.app(.dev)`, name *Hey Genda (Dev)*, API origin, discovery sources and trusted keys | Done | `BuildEnvironment`, `app/build.gradle.kts`. |
+| CLOUD-ENV-01 | Product flavors `prod` and `dev`: application id `com.alondra1.app(.dev)`, name *Todelora (Dev)*, API origin, discovery sources and trusted keys | Done | `BuildEnvironment`, `app/build.gradle.kts`. |
 | CLOUD-DISC-01 | Signed discovery manifest: Ed25519 (own implementation, minSdk 29), environment, validity, monotonic version, host allowlist | Done | Passes the 32 shared fixture cases (`src/test/resources/discovery-v1`). |
 | CLOUD-DISC-02 | Primary, mirror, verified cache in DataStore, bundled list until its expiry; no redirects, conditional GET; refresh every 15 min with jitter and after an offline sync | Done | `CloudEndpoints`, `SyncWorker`. |
 | CLOUD-DISC-03 | Failover on transport errors, timeouts, 502/503/504 (Retry-After); never on 401/403/404/429; same body; no refresh replay | Done | `FailoverInterceptor`, `DiscoveryTest`. |
 | CLOUD-SPACE-01 | Choose among several spaces; per-space data | Gap | Personal space (spec v1.1 §8.3, P0 personal / P1 shared). |
-| CLOUD-SHARE-01 | Shared lists (shared lists spec V2.1 §3.7): a Shared lists section in Lists (no new tab), New shared list (Together, Assigned, Each on their own), Join with a code or the email link; the email's link itself opens the app (App Links on `app.heygenda.dev` and the former `app.alondra1.dev`; prod once its certificate is published) and the Web join page's Open in the Hey Genda app uses `heygenda://` (Dev `alondra1-dev://`), both opening Lists with the invitation shown, a sheet per list with ticks by role and mode, add (with due date and repeat) and delete for owners and editors, progress overall and by person, people, invitations, revoke, remove, leave, delete; task details with comments (one thread per task, or per participant in Each on their own, submission notes, Ask for corrections) and Stop repeating | Done (offline copy) | `domain/SharedLists.kt`, `data/repository/SharedListsRepository.kt` (this device's copy per account: an encrypted file in no-backup storage; opens offline; ticks, new tasks and comments made offline are queued and sent in order; refused changes dropped with a notice; lists the account lost removed at the next refresh; logging out deletes the copy; Email settings and Email me about this list for the server's notification emails, with the device's time zone), `features/shared/SharedListsUi.kt`; `SharedListsTest`, `SharedListsRepositoryTest`, `SharedListsOfflineTest`, `SharedTaskCommentsUiTest`. No space header; no attachments. Each next instance of a repeating task is made by the server. |
+| CLOUD-SHARE-01 | Shared lists (shared lists spec V2.1 §3.7): a Shared lists section in Lists (no new tab), New shared list (Together, Assigned, Each on their own), Join with a code or the email link; the email's link itself opens the app (App Links on `app.heygenda.dev` and the former `app.alondra1.dev`; prod once its certificate is published) and the Web join page's Open in the Todelora app uses `heygenda://` (Dev `alondra1-dev://`), both opening Lists with the invitation shown, a sheet per list with ticks by role and mode, add (with due date and repeat) and delete for owners and editors, progress overall and by person, people, invitations, revoke, remove, leave, delete; task details with comments (one thread per task, or per participant in Each on their own, submission notes, Ask for corrections) and Stop repeating | Done (offline copy) | `domain/SharedLists.kt`, `data/repository/SharedListsRepository.kt` (this device's copy per account: an encrypted file in no-backup storage; opens offline; ticks, new tasks and comments made offline are queued and sent in order; refused changes dropped with a notice; lists the account lost removed at the next refresh; logging out deletes the copy; Email settings and Email me about this list for the server's notification emails, with the device's time zone), `features/shared/SharedListsUi.kt`; `SharedListsTest`, `SharedListsRepositoryTest`, `SharedListsOfflineTest`, `SharedTaskCommentsUiTest`. No space header; no attachments. Each next instance of a repeating task is made by the server. |
 | MAIL-ARCH-01 | Mail Archive | Gap | Windows only (no mail on Android). |
 
 ## 7. Cloud Sync (`SYNC`)

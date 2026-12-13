@@ -1,10 +1,10 @@
-<p align="center"><img src="docs/images/heygenda-logo-512.png" alt="Hey Genda logo" width="128"></p>
+<p align="center"><img src="docs/images/heygenda-logo-512.png" alt="Todelora logo" width="128"></p>
 
-# Hey Genda for Android
+# Todelora for Android
 
 [![ci](https://github.com/todelora/android/actions/workflows/ci.yml/badge.svg)](https://github.com/todelora/android/actions/workflows/ci.yml)
 
-Personal **To-do** and **Calendar** for Android phones and tablets (standalone Notes and Mail are desktop modules). Local-first: everything works offline, with no account, and stays on the device. Optional paid **Cloud Sync** uses the Hey Genda backend ([heygenda-backend](https://github.com/todelora/backend)); see [Cloud account and sync](#cloud-account-and-sync).
+Personal **To-do** and **Calendar** for Android phones and tablets (standalone Notes and Mail are desktop modules). Local-first: everything works offline, with no account, and stays on the device. Optional paid **Cloud Sync** uses the Todelora backend ([heygenda-backend](https://github.com/todelora/backend)); see [Cloud account and sync](#cloud-account-and-sync).
 
 Phase 1 scope and rules: [docs/CLIENT-REQUIREMENTS.md](docs/CLIENT-REQUIREMENTS.md). Every feature with its code, tests and status: [docs/FEATURE-MAP.md](docs/FEATURE-MAP.md). Not in this app: Mail, Contacts, task attachments (kept unchanged when synced), recurring events, system-calendar access. Task steps, repeats, start dates, several reminders, list groups and completion history work as on Windows (completion spec v1.1 §8.3).
 
@@ -14,7 +14,7 @@ You need JDK 17 and the Android SDK (platform 35). Android Studio works as is; f
 
 ```sh
 ./gradlew assembleProdDebug                   # app/build/outputs/apk/prod/debug/app-prod-debug.apk
-./gradlew installDevDebug                     # Hey Genda Dev (com.alondra1.app.dev.debug) next to prod
+./gradlew installDevDebug                     # Todelora Dev (com.alondra1.app.dev.debug) next to prod
 ./gradlew lintProdDebug testProdDebugUnitTest # lint + all JVM tests (unit, Room, Robolectric UI)
 ./gradlew connectedProdDebugAndroidTest       # dialog flows on a device/emulator
 ./gradlew bundleProdRelease                   # app/build/outputs/bundle/prodRelease/app-prod-release.aab
@@ -23,7 +23,7 @@ scripts/check-environment.sh prod app/build/outputs/bundle/prodRelease/app-prod-
 
 - **Min / target SDK:** 29 (Android 10) / 35.
 - **Release signing:** only from environment variables in CI (`HEYGENDA_KEYSTORE_FILE`, `HEYGENDA_KEYSTORE_PASSWORD`, `HEYGENDA_KEY_ALIAS`, `HEYGENDA_KEY_PASSWORD`; the older `ALONDRA1_*` names still work). Keys are never committed; without them the bundle is unsigned.
-- **Environments:** product flavors `prod` and `dev` (completion spec v1.1 §8.3): own application id, name (*Hey Genda Dev*), API origin, discovery sources and trusted keys. Release builds find their endpoints through signed discovery (`cloud/discovery/`); debug builds use the local development server (`http://10.0.2.2:8080`, override with `-PapiBaseUrl=...`). A dev build never talks to prod and the reverse. Nothing contacts the network until the user turns the cloud on.
+- **Environments:** product flavors `prod` and `dev` (completion spec v1.1 §8.3): own application id, name (*Todelora Dev*), API origin, discovery sources and trusted keys. Release builds find their endpoints through signed discovery (`cloud/discovery/`); debug builds use the local development server (`http://10.0.2.2:8080`, override with `-PapiBaseUrl=...`). A dev build never talks to prod and the reverse. Nothing contacts the network until the user turns the cloud on.
 - **Dependencies:** versions are pinned in [gradle/libs.versions.toml](gradle/libs.versions.toml); the Gradle wrapper is pinned and checksummed by Gradle.
 
 ## Architecture
@@ -38,7 +38,7 @@ Kotlin, Jetpack Compose with Material 3, single activity, Navigation Compose, MV
 | `data/notifications/` | Notification channels and reminders (WorkManager). |
 | `data/settings/` | DataStore settings. |
 | `data/sync/` | Cloud Sync: `SyncEngine`, `WireMapper`, `OutboxRecorder`, `SyncWorker`. The free build uses `ChangeRecorder.LocalOnly`: nothing is queued or sent. |
-| `auth/` | Hey Genda account: API client, session, sign-in and the Account & Cloud settings section. |
+| `auth/` | Todelora account: API client, session, sign-in and the Account & Cloud settings section. |
 | `features/` | Screens and view models: `todo`, `calendar`, `search`, `settings`, `onboarding`. |
 | `navigation/` | Bottom bar on phones, navigation rail from 600dp, list/detail panes from 840dp; `alondra1://task|note|event/{id}` deep links. |
 | `design/` | Brand tokens and the Material theme (dark by default, light, follow system). |
@@ -73,12 +73,12 @@ Same semantics as the Windows app ([shared task contract](https://github.com/tod
 - Separate channels for task and event reminders. Each item has one unique pending reminder, so edits replace it and never duplicate it. Completing or deleting cancels it.
 - Delivery is approximate (WorkManager). The app doesn't request exact alarms or battery-optimization exemptions. Reminders survive reboots and are re-planned when the time zone or clock changes, keeping their wall-clock time.
 - `POST_NOTIFICATIONS` is requested only when you turn on a reminder (Android 13+). If it's denied, the app explains that and keeps working.
-- Lock-screen privacy is on by default: the lock screen shows only "Hey Genda reminder".
+- Lock-screen privacy is on by default: the lock screen shows only "Todelora reminder".
 
 ## Data safety
 
 - The database lives in the app's private storage, with no exported content providers.
-- **Google cloud backup:** nothing is backed up (`data_extraction_rules.xml`), because OS backups are not Hey Genda Cloud Sync. **Device-to-device transfer** brings tasks, notes, events and settings to a new phone; shared preferences (account tokens) are excluded.
+- **Google cloud backup:** nothing is backed up (`data_extraction_rules.xml`), because OS backups are not Todelora Cloud Sync. **Device-to-device transfer** brings tasks, notes, events and settings to a new phone; shared preferences (account tokens) are excluded.
 - No ads and no crash reports. Usage statistics are off by default; turned on (Settings → Privacy & data), the app sends counts only, never content, messages or stacks. In free mode with statistics off, no network request is made at all.
 - **Settings → Privacy & data → Delete local data** wipes this device only, after showing counts and asking you to type DELETE.
 - Schema changes need a new Room version and migration. `RepositoriesTest.committedSchemaMatchesTheEntities` fails if the entities change without one. Destructive migrations are never used.
