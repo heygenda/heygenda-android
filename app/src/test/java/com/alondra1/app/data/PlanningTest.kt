@@ -100,6 +100,6 @@ class PlanningTest {
         assertTrue(Planning.entitled(json("""{"enabled":true,"quota":{"plan":"free","limit":10}}""")))
         assertEquals(Planning.GATE_PLAN_BODY, Planning.errorMessage("PLAN_REQUIRED", "x"))
         val usage = json("""{"available":true,"quota":{"plan":"free","scope":"user","limit":0,"used":0,"remaining":0,"resets_at":"2026-12-01T00:00:00Z","entitled":false}}""")
-        assertEquals(listOf("Plan for me is part of Personal and Friends & Family. Your plan doesn't include it."), Planning.usageLines(usage) { it })
+        assertEquals(listOf("Plan for me is part of Personal and Friends & Family, which are not available yet."), Planning.usageLines(usage) { it })
     }
 }
