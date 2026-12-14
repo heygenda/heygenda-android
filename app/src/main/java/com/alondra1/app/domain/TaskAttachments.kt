@@ -58,7 +58,7 @@ enum class AttachmentAccess {
 
     companion object {
         /** Shown where files would be added when the plan has none (the same words as the Web app). */
-        const val PLAN_NOTE = "Attachments are part of Personal and Friends & Family. Your tasks and lists are not affected."
+        const val PLAN_NOTE = "Attachments are part of Personal and Friends & Family, which are not available yet. Your tasks and lists are not affected."
 
         fun parse(value: String?): AttachmentAccess? = when (value) {
             "available" -> AVAILABLE

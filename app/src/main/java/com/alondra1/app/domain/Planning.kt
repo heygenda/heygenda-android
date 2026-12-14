@@ -141,7 +141,7 @@ object Planning {
     fun usageLines(u: JsonObject, formatDate: (String) -> String): List<String> {
         if (u["available"]?.jsonPrimitive?.booleanOrNull != true) return listOf("Plan for me is unavailable right now.")
         val q = u["quota"]?.jsonObject ?: return emptyList()
-        if (!entitled(u)) return listOf("Plan for me is part of Personal and Friends & Family. Your plan doesn't include it.")
+        if (!entitled(u)) return listOf("Plan for me is part of Personal and Friends & Family, which are not available yet.")
         fun n(o: JsonObject?, k: String) = o?.get(k)?.jsonPrimitive?.intOrNull ?: 0
         val who = if (q.str("scope") == "tenant") "this space" else "you"
         val remaining = n(q, "remaining")
