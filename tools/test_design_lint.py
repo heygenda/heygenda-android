@@ -44,7 +44,7 @@ class DesignLint(unittest.TestCase):
         ds["map"]["brand"] = {"Page": "page.light", "Text": "text.dark", "Gone": "page.dark"}
         found = "\n".join(dl.value_problems(ds, dl.brand_colors(THEME), {}, {"light": {}, "dark": {}}))
         self.assertIn("Brand.Odd #123456 is not in design/token-map.json", found)
-        self.assertIn("Brand.Text is #2A2940, the design system gives #ECEBF5", found)
+        self.assertIn("Brand.Text is #2A2940, the design system gives #E8EFF5", found)
         self.assertIn("Brand.Gone no longer exists", found)
         with self.assertRaisesRegex(ValueError, "needs its reason"):
             dl.resolve({"value": "#123456"}, ds, "x")

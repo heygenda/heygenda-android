@@ -73,39 +73,46 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import com.alondra1.app.R
 
 /**
- * The two-tone text wordmark of compact chrome (D-029, D-040, AL1-SPEC-0026 BRAND-07): "Tode" in the primary text color,
- * "lora" in the accent-text (link) role of the current theme, which is colorScheme.primary in both themes
- * (#55569E light, #BEBFF2 dark). Live text, semi-bold, title size; no bird, container or shadow, so the 48 dp header
- * row keeps its height. Spoken as "Todelora".
+ * The lowercase two-tone text wordmark of compact chrome (D-046, AL1-SPEC-0028 V04): "tode" in the primary text color,
+ * "lora" in the wordmark-accent token of the current theme (#2468B5 light, #69A9EE dark). Live text in Manrope
+ * SemiBold, 22 sp, letter spacing -0.035em, line height 1.1; no symbol, container or shadow. The size follows the
+ * user's font scale up to what the 48 dp header row holds. Spoken as one name, "Todelora".
  */
 @Composable
 fun Wordmark(modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
+    val accent = if (LocalExtra.current.isDark) Brand.WordmarkAccent else Brand.WordmarkAccentLight
     val text = buildAnnotatedString {
-        withStyle(SpanStyle(color = colors.onSurface)) { append("Tode") }
-        withStyle(SpanStyle(color = colors.primary)) { append("lora") }
+        withStyle(SpanStyle(color = colors.onSurface)) { append("tode") }
+        withStyle(SpanStyle(color = accent)) { append("lora") }
     }
+    val size = with(androidx.compose.ui.platform.LocalDensity.current) { 22.sp.toPx().coerceAtMost(43.dp.toPx()).toSp() }
     Text(
         text,
-        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+        style = MaterialTheme.typography.titleMedium.copy(
+            fontFamily = Manrope, fontWeight = FontWeight.SemiBold, fontSize = size,
+            letterSpacing = (-0.035).em, lineHeight = 1.1.em,
+        ),
         maxLines = 1,
-        modifier = modifier.testTag("wordmark"),
+        modifier = modifier.testTag("wordmark").semantics { contentDescription = "Todelora" },
     )
 }
 
 /**
- * The approved singing bird (D-027 asset, never redrawn or recolored), for the welcome screen and other large brand
- * moments only; compact chrome uses [Wordmark]. Tagged so tests can tell where the bird appears.
+ * The approved Todelora leaves (D-046 asset, never redrawn or recolored), for the welcome screen and other large brand
+ * moments only; compact chrome uses [Wordmark]. Tagged so tests can tell where the symbol appears.
  */
 @Composable
-fun BrandBird(size: Dp, contentDescription: String?, modifier: Modifier = Modifier) {
+fun BrandSymbol(size: Dp, contentDescription: String?, modifier: Modifier = Modifier) {
     Image(
-        painterResource(R.drawable.heygenda_logo),
+        painterResource(R.drawable.todelora_logo),
         contentDescription = contentDescription,
-        modifier = modifier.size(size).testTag("brandBird"),
+        modifier = modifier.size(size).testTag("brandSymbol"),
     )
 }
 
@@ -114,7 +121,7 @@ data class MenuAction(val label: String, val destructive: Boolean = false, val c
 
 /**
  * The header of the four primary screens and the list screens (Android UI spec §5.1): a compact brand row (the text
- * wordmark without the bird, D-029; the internal build badge, then search, a secondary-actions menu and the account entry), then the title with
+ * wordmark without the symbol, D-046; the internal build badge, then search, a secondary-actions menu and the account entry), then the title with
  * its icon, a date or subtitle beneath and an unobtrusive count on the right. With [onBack] the brand row becomes a
  * back row. Status bar insets are handled here.
  */

@@ -21,16 +21,17 @@ import com.alondra1.app.data.settings.ThemeMode
  */
 object Brand {
     // Light
-    val Page = Color(0xFFF6F4FA) // page
+    val Page = Color(0xFFF5F8FB) // page
     val Surface = Color(0xFFFFFFFF) // surface
-    val Subtle = Color(0xFFFAF9FD) // surface-subtle
-    val Hover = Color(0xFFF0EEF8) // hover
-    val SelectedLight = Color(0xFFE7E5F6) // selected
-    val Text = Color(0xFF2A2940) // text
-    val Muted = Color(0xFF5F5E7A) // text-muted
-    val LineLight = Color(0xFFE2DFEE) // border
-    val Link = Color(0xFF55569E) // link
-    val Primary = Color(0xFF6C6DB0) // brand (white text 4.7:1)
+    val Subtle = Color(0xFFEDF3F7) // surface-subtle
+    val Hover = Color(0xFFE7EFF5) // hover
+    val SelectedLight = Color(0xFFDCE9F3) // selected
+    val Text = Color(0xFF23374B) // text
+    val Muted = Color(0xFF52687B) // text-muted
+    val LineLight = Color(0xFFCCD9E4) // border
+    val Link = Color(0xFF2468B5) // link
+    val Primary = Color(0xFF2468B5) // brand (white text 5.6:1)
+    val WordmarkAccentLight = Color(0xFF2468B5) // wordmark-accent: "lora" of the wordmark
     val DangerLight = Color(0xFFC42B1C) // danger
     val StarLight = Color(0xFFB26A00) // warning: the important star (icon, 3:1)
     val OnBrand = Color(0xFFFFFFFF) // on-brand
@@ -39,15 +40,16 @@ object Brand {
     val ProgressLight = Color(0xFF3F55D6) // exception: progress accent (light)
 
     // Dark
-    val Chrome = Color(0xFF16151F) // page
-    val Panel = Color(0xFF1E1D2A) // surface: task cards, panels
-    val Row = Color(0xFF252434) // surface-subtle: composer, raised blocks
-    val HoverDark = Color(0xFF2A293B) // hover
-    val Line = Color(0xFF33324A) // border
-    val TextDark = Color(0xFFECEBF5) // text
-    val MutedDark = Color(0xFFA4A3BE) // text-muted
-    val Accent = Color(0xFFBEBFF2) // link: accent text and selection
-    val Selected = Color(0xFF302F54) // selected
+    val Chrome = Color(0xFF141D28) // page
+    val Panel = Color(0xFF1B2938) // surface: task cards, panels
+    val Row = Color(0xFF223346) // surface-subtle: composer, raised blocks
+    val HoverDark = Color(0xFF293E52) // hover
+    val Line = Color(0xFF40576B) // border
+    val TextDark = Color(0xFFE8EFF5) // text
+    val MutedDark = Color(0xFFAEC0D0) // text-muted
+    val Accent = Color(0xFFA4C7E4) // link: accent text and selection
+    val WordmarkAccent = Color(0xFF69A9EE) // wordmark-accent: "lora" of the wordmark
+    val Selected = Color(0xFF304B63) // selected
     val Warm = Color(0xFFF4CDB9) // warm
     val Star = Color(0xFFF2C14E) // warning: the important star
     val Overdue = Color(0xFFFF7A7A) // danger
@@ -133,15 +135,32 @@ object Radius {
     val control = RoundedCornerShape(14.dp)
 }
 
-/** Type scale in sp so it follows the user's font size (title 28 bold, task title 16 medium, metadata 13). */
+/**
+ * Manrope (D-046), bundled as static 400/500/600/700 instances (res/font, from heygenda-strategy
+ * 04-design/brand/fonts/generated/static; SIL OFL 1.1 in assets/licenses/Manrope-OFL.txt). Android falls back to the
+ * system font for any glyph Manrope lacks; sizes stay in sp so the user's font scale applies.
+ */
+val Manrope = androidx.compose.ui.text.font.FontFamily(
+    androidx.compose.ui.text.font.Font(com.alondra1.app.R.font.manrope_regular, FontWeight.Normal),
+    androidx.compose.ui.text.font.Font(com.alondra1.app.R.font.manrope_medium, FontWeight.Medium),
+    androidx.compose.ui.text.font.Font(com.alondra1.app.R.font.manrope_semibold, FontWeight.SemiBold),
+    androidx.compose.ui.text.font.Font(com.alondra1.app.R.font.manrope_bold, FontWeight.Bold),
+)
+
+/** Type scale in sp so it follows the user's font size (title 28 semibold, task title 16 medium, metadata 13), in Manrope. */
 val AppTypography = androidx.compose.material3.Typography().let { t ->
+    fun androidx.compose.ui.text.TextStyle.m() = copy(fontFamily = Manrope)
     t.copy(
-        headlineMedium = t.headlineMedium.copy(fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold),
-        titleMedium = t.titleMedium.copy(fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium),
-        bodyLarge = t.bodyLarge.copy(fontSize = 16.sp, lineHeight = 22.sp),
-        bodyMedium = t.bodyMedium.copy(fontSize = 14.sp, lineHeight = 20.sp),
-        bodySmall = t.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.sp),
-        labelMedium = t.labelMedium.copy(fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium),
+        displayLarge = t.displayLarge.m(), displayMedium = t.displayMedium.m(), displaySmall = t.displaySmall.m(),
+        headlineLarge = t.headlineLarge.m(), headlineSmall = t.headlineSmall.m(),
+        titleLarge = t.titleLarge.m(), titleSmall = t.titleSmall.m(),
+        labelLarge = t.labelLarge.m(), labelSmall = t.labelSmall.m(),
+        headlineMedium = t.headlineMedium.copy(fontFamily = Manrope, fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.SemiBold),
+        titleMedium = t.titleMedium.copy(fontFamily = Manrope, fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium),
+        bodyLarge = t.bodyLarge.copy(fontFamily = Manrope, fontSize = 16.sp, lineHeight = 22.sp),
+        bodyMedium = t.bodyMedium.copy(fontFamily = Manrope, fontSize = 14.sp, lineHeight = 20.sp),
+        bodySmall = t.bodySmall.copy(fontFamily = Manrope, fontSize = 13.sp, lineHeight = 18.sp),
+        labelMedium = t.labelMedium.copy(fontFamily = Manrope, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium),
     )
 }
 

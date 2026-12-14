@@ -108,7 +108,7 @@ class StoreCaptureTest {
     }
 }
 
-/** The welcome screen of the first run (no data yet), with the approved bird. */
+/** The welcome screen of the first run (no data yet), with the approved leaves. */
 @RunWith(AndroidJUnit4::class)
 @Config(application = TestApp::class, qualifiers = "w360dp-h640dp-xxhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -123,7 +123,7 @@ class StoreWelcomeCaptureTest {
             runBlocking { c.settings.setTheme(mode) }
             rule.waitUntil(10_000) {
                 shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100))
-                rule.onAllNodes(hasTestTag("brandBird")).fetchSemanticsNodes().isNotEmpty()
+                rule.onAllNodes(hasTestTag("brandSymbol")).fetchSemanticsNodes().isNotEmpty()
             }
             shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(600)); rule.waitForIdle()
             storeShot(rule.activity, "android-welcome-$theme-en")
