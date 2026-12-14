@@ -25,9 +25,9 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
 /**
- * Branding in the app (D-029, D-040, AL1-SPEC-0026 BRAND-07, 09, 20): compact headers show the two-tone text wordmark and no
- * bird, in the platform's title size inside the 48 dp header row; "Tode" uses the primary text token and "lora" the
- * accent-text (link) token of each theme. The approved bird stays on the welcome screen.
+ * Branding in the app (D-046, AL1-SPEC-0028 V04): compact headers show the lowercase two-tone text wordmark and no
+ * symbol, in Manrope SemiBold inside the 48 dp header row; "tode" uses the primary text token and "lora" the
+ * wordmark-accent token of each theme, spoken as "Todelora". The approved leaves stay on the welcome screen.
  */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(AndroidJUnit4::class)
@@ -37,14 +37,14 @@ class BrandingTest {
 
     private fun count(tag: String) = rule.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().size
 
-    @Test fun welcomeShowsTheBirdWithItsName() {
+    @Test fun welcomeShowsTheLeavesWithTheirName() {
         rule.setContent { HeyGendaRoot(TestSupport.container()) }
         rule.waitUntilAtLeastOneExists(hasTestTag("startEmpty"), 5_000)
-        val bird = rule.onNodeWithTag("brandBird").fetchSemanticsNode()
-        assertEquals(listOf("Todelora logo: a singing bird"), bird.config.getOrNull(SemanticsProperties.ContentDescription))
+        val symbol = rule.onNodeWithTag("brandSymbol").fetchSemanticsNode()
+        assertEquals(listOf("Todelora logo: two blue leaves"), symbol.config.getOrNull(SemanticsProperties.ContentDescription))
     }
 
-    @Test fun compactHeadersShowTheTwoToneWordmarkAndNoBird() {
+    @Test fun compactHeadersShowTheLowercaseTwoToneWordmarkAndNoSymbol() {
         val c = TestSupport.container()
         runBlocking { c.settings.setOnboardingComplete() }
         rule.setContent { HeyGendaRoot(c) }
@@ -54,21 +54,22 @@ class BrandingTest {
             rule.waitUntilAtLeastOneExists(hasTestTag("wordmark"), 5_000)
             rule.waitForIdle()
             for ((mode, hey, genda) in listOf(
-                Triple(ThemeMode.LIGHT, Brand.Text, Brand.Link),
-                Triple(ThemeMode.DARK, Brand.TextDark, Brand.Accent),
+                Triple(ThemeMode.LIGHT, Brand.Text, Brand.WordmarkAccentLight),
+                Triple(ThemeMode.DARK, Brand.TextDark, Brand.WordmarkAccent),
             )) {
                 runBlocking { c.settings.setTheme(mode) }
                 rule.waitForIdle()
                 assertEquals("$tab: one wordmark", 1, count("wordmark"))
-                assertEquals("$tab: no bird in the header", 0, count("brandBird"))
+                assertEquals("$tab: no symbol in the header", 0, count("brandSymbol"))
                 val node = rule.onNodeWithTag("wordmark").fetchSemanticsNode()
                 val text = node.config.getOrNull(SemanticsProperties.Text)!!.single()
-                assertEquals("Todelora", text.text)
+                assertEquals("todelora", text.text)
+                assertEquals(listOf("Todelora"), node.config.getOrNull(SemanticsProperties.ContentDescription))
                 fun colorOf(word: String): Color {
                     val start = text.text.indexOf(word)
                     return text.spanStyles.single { it.start <= start && it.end >= start + word.length }.item.color
                 }
-                assertEquals("$tab $mode: Tode", hey, colorOf("Tode"))
+                assertEquals("$tab $mode: tode", hey, colorOf("tode"))
                 assertEquals("$tab $mode: lora", genda, colorOf("lora"))
                 // The header row keeps its 48 dp height: the wordmark fits inside it.
                 val height = node.boundsInRoot.height / rule.density.density

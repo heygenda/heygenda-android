@@ -20,7 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.alondra1.app.design.BrandBird
+import com.alondra1.app.design.BrandSymbol
 
 /** First run: start empty, or with a few example tasks (only if the user asks for them). */
 @Composable
@@ -30,7 +30,7 @@ fun WelcomeScreen(onStart: (withExamples: Boolean) -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        BrandBird(120.dp, contentDescription = "Todelora logo: a singing bird")
+        BrandSymbol(120.dp, contentDescription = "Todelora logo: two blue leaves")
         Spacer(Modifier.height(24.dp))
         Text("Your personal to-do companion", style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
         Spacer(Modifier.height(12.dp))

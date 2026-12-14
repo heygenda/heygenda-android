@@ -3,9 +3,9 @@
   "brand": {
     "Page": "page.light", "Surface": "surface.light", "Subtle": "surface-subtle.light", "Hover": "hover.light",
     "SelectedLight": "selected.light", "Text": "text.light", "Muted": "text-muted.light", "LineLight": "border.light",
-    "Link": "link.light", "Primary": "brand.light", "DangerLight": "danger.light", "StarLight": "warning.light", "OnBrand": "on-brand.light",
+    "Link": "link.light", "Primary": "brand.light", "WordmarkAccentLight": "wordmark-accent.light", "DangerLight": "danger.light", "StarLight": "warning.light", "OnBrand": "on-brand.light",
     "Chrome": "page.dark", "Panel": "surface.dark", "Row": "surface-subtle.dark", "HoverDark": "hover.dark", "Line": "border.dark",
-    "TextDark": "text.dark", "MutedDark": "text-muted.dark", "Accent": "link.dark", "Selected": "selected.dark", "Warm": "warm.dark",
+    "TextDark": "text.dark", "MutedDark": "text-muted.dark", "Accent": "link.dark", "WordmarkAccent": "wordmark-accent.dark", "Selected": "selected.dark", "Warm": "warm.dark",
     "Star": "warning.dark", "Overdue": "danger.dark", "OverdueLight": "danger.light",
     "EventLight": {"value": "#3657D6", "reason": "Calendar event marker and bar (light); no event color in design system 1.0.0 (candidate)."},
     "TaskLight": {"value": "#16803C", "reason": "Calendar task marker (light); candidate, close to success #1E7B34."},
@@ -16,7 +16,7 @@
   },
   "resources": {
     "chrome_dark": "page.dark",
-    "launcher_background": {"value": "#3E1F85", "reason": "Adaptive launcher icon background layer: the edge colour of the D-027 tile art (heygenda-strategy 04-design/brand/generated/android/launcher_background.txt; brand asset, not app UI)."}
+    "launcher_background": "surface.light"
   },
   "tags": {
     "$comment": "Tag colors people choose: the same palettes as the Web app (heygenda-web design/token-map.json). Candidate group 'tag' (owner approval pending). 3:1 against the surface of each theme.",
