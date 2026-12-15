@@ -15,6 +15,11 @@ import androidx.core.content.ContextCompat
 import com.alondra1.app.MainActivity
 import com.alondra1.app.R
 
+/**
+ * Status-bar and notification icon: [R.drawable.ic_stat_todelora], the white Todelora leaves (heygenda-strategy
+ * generated/symbol/todelora-symbol-mono-white-512.png) trimmed and fitted to 20 dp of a 24 dp canvas per density. The
+ * launcher's monochrome layer keeps the adaptive-icon safe zone and drew the leaves at half the size of system icons.
+ */
 object Notifications {
     const val CHANNEL_TASKS = "task_reminders"
     const val CHANNEL_EVENTS = "event_reminders"
@@ -46,11 +51,11 @@ object Notifications {
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         val pending = PendingIntent.getActivity(context, notificationId, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val publicVersion = NotificationCompat.Builder(context, channel)
-            .setSmallIcon(R.drawable.ic_launcher_monochrome)
+            .setSmallIcon(R.drawable.ic_stat_todelora)
             .setContentTitle(if (channel == CHANNEL_TASKS) "Todelora reminder" else "Todelora event")
             .build()
         val notification = NotificationCompat.Builder(context, channel)
-            .setSmallIcon(R.drawable.ic_launcher_monochrome)
+            .setSmallIcon(R.drawable.ic_stat_todelora)
             .setContentTitle(title)
             .apply { if (!text.isNullOrBlank()) setContentText(text) }
             .setContentIntent(pending)
